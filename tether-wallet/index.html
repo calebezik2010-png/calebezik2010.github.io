@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07110f">
+  <meta name="description" content="Tether Wallet read-only USDT portfolio dashboard.">
+  <title>Tether Wallet | USDT Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-icon">₮</div><span>Tether Wallet</span></div>
+    <nav>
+      <button class="nav-item active" data-page="dashboard">▦ Dashboard</button>
+      <button class="nav-item" data-page="transactions">↔ Transactions</button>
+      <button class="nav-item" data-page="networks">◎ Networks</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="security-note"><span>●</span> Read-only wallet dashboard</div>
+      <p>© 2026 Tether Wallet</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" aria-label="Toggle navigation">☰</button>
+      <div><span class="eyebrow">YOUR DIGITAL ASSETS</span><h2>Overview</h2></div>
+      <div class="status"><span class="status-dot"></span><span id="connectionStatus">Demo mode</span></div>
+    </header>
+
+    <section id="dashboardPage" class="page">
+      <div class="welcome">
+        <div><p>Welcome to your wallet</p><h1>Manage your USDT.</h1><span>Monitor your supported blockchain networks.</span></div>
+      </div>
+      <div class="balance-card">
+        <div class="balance-heading"><span>Total USDT balance</span><span class="demo-label">DEMO DATA</span></div>
+        <h1 id="totalBalance">$0.00</h1>
+        <p>Connect a public wallet address to view its balance.</p>
+        <div class="balance-actions"><button id="refreshButton">↻ Refresh</button><button id="copyButton">Copy address</button></div>
+      </div>
+
+      <div class="section-heading"><h2>Supported networks</h2><span>3 networks</span></div>
+      <div class="network-grid">
+        <article class="network-card"><div class="network-symbol tron">T</div><div><h3>TRON</h3><p>TRC20 Network</p></div><span class="network-status">Supported</span></article>
+        <article class="network-card"><div class="network-symbol eth">Ξ</div><div><h3>Ethereum</h3><p>ERC20 Network</p></div><span class="network-status">Supported</span></article>
+        <article class="network-card"><div class="network-symbol bnb">B</div><div><h3>BNB Chain</h3><p>BEP20 Network</p></div><span class="network-status">Supported</span></article>
+      </div>
+
+      <div class="section-heading"><h2>Recent transactions</h2><span id="transactionCount">0 transactions</span></div>
+      <div class="transaction-box"><div class="empty-icon">↔</div><h3>No transactions loaded</h3><p>Connect a public wallet address to inspect its blockchain history.</p></div>
+    </section>
+
+    <section id="transactionsPage" class="page hidden">
+      <h1>Transactions</h1><p class="muted">Verified blockchain transaction history.</p>
+      <div id="transactionList" class="transaction-box"><div class="empty-icon">↔</div><h3>No transactions loaded</h3><p>Blockchain history will appear here after wallet lookup is implemented.</p></div>
+    </section>
+
+    <section id="networksPage" class="page hidden">
+      <h1>Networks</h1><p class="muted">Select a network to inspect its USDT contract.</p>
+      <div class="network-list">
+        <button class="network-option" data-network="TRC20">TRON · TRC20 <span>→</span></button>
+        <button class="network-option" data-network="ERC20">Ethereum · ERC20 <span>→</span></button>
+        <button class="network-option" data-network="BEP20">BNB Chain · BEP20 <span>→</span></button>
+      </div>
+      <p id="selectedNetwork" class="muted">No network selected.</p>
+    </section>
+
+    <footer>Tether Wallet · Independent wallet dashboard<p>Always verify transactions on the relevant blockchain explorer.</p></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
